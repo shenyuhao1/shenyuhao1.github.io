@@ -142,6 +142,9 @@
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
     // Background and portrait interactions are isolated below.
   </script>
+  <script>
+    document.addEventListener("click",event=>{const button=event.target.closest('[data-open-demo][data-demo-src*="rust-physics-demo.mp4"]');if(button)button.dataset.demoSrc="/assets/videos/rust-physics-demo.mp4?v=fcd83c8"},true);
+  </script>
   <script src="/assets/js/home-interactions.js"></script>
   <script type="module" src="/assets/js/three-background.js"></script>
   <script src="/assets/js/world-theme.js"></script>
