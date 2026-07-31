@@ -6,6 +6,8 @@ redirect_from:
   - /about.html
 ---
 
+<a href="/" class="btn btn--primary" title="返回沈俞豪的新主页">← 返回新主页 / Back to new homepage</a>
+
 ## 中文
 
 你好，我是**沈俞豪**，信息与计算科学专业在校学生。
