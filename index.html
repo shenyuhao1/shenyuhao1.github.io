@@ -117,6 +117,29 @@
     body.theme-light .core-hint span { background:#d6a352; box-shadow:0 0 12px #e7bc72; }
     html.no-webgl .core-hint,html.no-webgl .core-keyboard-toggle { display:none; }
     @media (max-width:720px) { .core-hint { display:none; } .core-keyboard-toggle { right:2vw; top:20vh; } }
+    /* ---------------- 2026-11 改版 ----------------
+       大球独占右侧，头像回到名字上方；去掉扫描线；提高两种主题的文字对比度。 */
+    .hero { min-height:580px; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); padding:48px 0 72px; }
+    .hero .portrait-stack { justify-self:start; justify-items:start; width:max-content; margin:0 0 26px; }
+    .hero .portrait-wrap { width:112px; border-radius:18px; padding:5px; justify-self:start; }
+    .hero .portrait { border-radius:13px; }
+    h1 { font-size:clamp(2.9rem,5.8vw,4.7rem); margin:14px 0 10px; }
+    .subtitle { font-size:1.14rem; }
+    .school { margin:-6px 0 16px; color:var(--muted); font-size:.95rem; } .school b { color:var(--text); font-weight:650; } .school:empty { display:none; }
+    :root { --muted:#a8bccf; }
+    .intro { font-size:1.02rem; color:#bfd0e0; }
+    .noise { opacity:.5; background:radial-gradient(circle at center,transparent 50%,rgba(1,5,13,.55) 100%); }
+    .world-dust { position:fixed; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; }
+    body.sky-light .world-backdrop::after { opacity:1; transition:none; }
+    body.sky-dark .world-backdrop::after { opacity:0 !important; transition:none; }
+    body.theme-light { --muted:#43606f; --line:rgba(27,111,134,.3); }
+    body.theme-light .intro { color:#3a5767; }
+    body.theme-light .noise { opacity:.12; filter:none; }
+    body.theme-light .card { border-color:rgba(27,111,134,.26); background:rgba(255,255,255,.84); }
+    body.theme-light .star { color:#b26b12; }
+    body.theme-light .skills span { border-color:rgba(27,111,134,.28); }
+    @media (max-width:900px) { .hero { grid-template-columns:1fr; min-height:unset; padding:30px 0 52px; } }
+    @media (max-width:720px) { .hero .portrait-wrap { width:96px; } }
   </style>
 </head>
 <body>
@@ -125,9 +148,8 @@
     <nav class="nav"><a class="logo" href="/">SY<span>&gt;_</span></a><div class="nav-links"><a href="#projects" data-zh="项目" data-en="Projects">项目</a><a href="#friends" data-zh="朋友" data-en="Friends">朋友</a><a href="/about/" data-zh="旧站内容" data-en="Archive">旧站内容</a><button class="lang" id="lang">EN</button></div></nav>
     <main>
       <section class="hero" style="border:0">
-        <div class="reveal"><div class="eyebrow"><span class="dot"></span><span data-zh="个人主页" data-en="Personal homepage">个人主页</span></div><h1 data-zh="沈俞豪" data-en="Shen Yuhao">沈俞豪</h1><p class="subtitle" data-zh="信息与计算科学学生" data-en="Information and Computing Science Student">信息与计算科学学生</p><p class="intro" data-zh="我专注于 <span class='role'>Python、Rust、C 与 AI 应用开发</span>，喜欢从零把想法做成可靠的软件。" data-en="Focused on <span class='role'>Python, Rust, C, and AI applications</span>, I enjoy turning ideas into dependable software.">我专注于 <span class="role">Python、Rust、C 与 AI 应用开发</span>，喜欢从零把想法做成可靠的软件。</p><div class="actions"><a class="button primary" href="#projects" data-zh="查看项目 ↓" data-en="Explore projects ↓">查看项目 ↓</a><a class="button" href="https://github.com/shenyuhao1" target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="skills"><span>Python</span><span>Rust</span><span>C</span><span>AI Engineering</span><span>FFmpeg</span><span>SDL2</span></div></div>
-        <div class="portrait-stack reveal"><div class="portrait-wrap"><img class="portrait" src="/images/avatar-pixel.png" alt="沈俞豪 / Shen Yuhao"></div><aside class="haishen-home" aria-label="海参互动小猫"><div class="cat-caption">这是海参<span>↙</span></div><div class="cat-bubble" id="cat-bubble" aria-live="polite">喵</div><div class="cat-stage"><button class="cat-sprite" id="haishen-cat" type="button" aria-label="点击和海参互动"></button><span class="star-spark" id="star-spark">★</span><button class="star-box" id="star-box" type="button" aria-label="给海参投喂星星" title="给海参一颗星星">★</button></div></aside></div>
-      </section>
+        <div class="reveal hero-copy"><div class="portrait-stack"><div class="portrait-wrap"><img class="portrait" src="/images/avatar-pixel.png" alt="沈俞豪 / Shen Yuhao"></div><aside class="haishen-home" aria-label="海参互动小猫"><div class="cat-caption">这是海参<span>↙</span></div><div class="cat-bubble" id="cat-bubble" aria-live="polite">喵</div><div class="cat-stage"><button class="cat-sprite" id="haishen-cat" type="button" aria-label="点击和海参互动"></button><span class="star-spark" id="star-spark">★</span><button class="star-box" id="star-box" type="button" aria-label="给海参投喂星星" title="给海参一颗星星">★</button></div></aside></div><div class="eyebrow"><span class="dot"></span><span data-zh="个人主页" data-en="Personal homepage">个人主页</span></div><h1 data-zh="沈俞豪" data-en="Shen Yuhao">沈俞豪</h1><p class="subtitle" data-zh="信息与计算科学学生" data-en="Senior · Information and Computing Science">信息与计算科学学生</p><p class="school" data-zh="" data-en="<b>Delaware State University</b> · joint program with Ningbo University of Technology"></p><p class="intro" data-zh="我专注于 <span class='role'>Python、Rust、C 与 AI 应用开发</span>，喜欢从零把想法做成可靠的软件。" data-en="Focused on <span class='role'>Python, Rust, C, and AI applications</span>, I enjoy turning ideas into dependable software.">我专注于 <span class="role">Python、Rust、C 与 AI 应用开发</span>，喜欢从零把想法做成可靠的软件。</p><div class="actions"><a class="button primary" href="#projects" data-zh="查看项目 ↓" data-en="Explore projects ↓">查看项目 ↓</a><a class="button" href="https://github.com/shenyuhao1" target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="skills"><span>Python</span><span>Rust</span><span>C</span><span>AI Engineering</span><span>FFmpeg</span><span>SDL2</span></div></div>
+        </section>
       <section id="projects" class="reveal"><div class="section-head"><div><div class="eyebrow" data-zh="精选工作" data-en="Selected work">精选工作</div><h2 data-zh="Star 排名靠前的项目" data-en="Top starred projects">Star 排名靠前的项目</h2></div><p class="sub" data-zh="自动从 GitHub 同步" data-en="Synced from GitHub">自动从 GitHub 同步</p></div><div class="projects" id="projects-grid"><article class="card featured-card"><div><h3>baoxiaoxin-writer</h3><p>纯 C + Win32 API 的模拟键盘输入工具，支持中文与 Unicode。</p></div><div class="card-footer"><div class="meta"><span>C</span><span class="star">★ 3</span></div><div class="card-actions"><button class="demo-button" type="button" data-open-demo>▶ 演示视频</button><a class="project-button" href="https://github.com/la-olla-de-cobre/baoxiaoxin-writer" target="_blank" rel="noreferrer">打开项目页 ↗</a></div></div></article><article class="card"><div><h3>微信裂变小程序</h3><p>真实的 Java 微信裂变小程序项目；本页同时提供运行演示视频。</p></div><div class="meta"><span>Java</span><span class="star">演示</span></div><div class="card-actions"><button class="demo-button" type="button" data-open-demo data-demo-src="/assets/videos/wechat-fission-demo.mp4" data-demo-title="微信裂变小程序 · 演示视频" data-demo-description="Java 微信裂变小程序项目，重点展示实际运行流程与交互效果。">▶ 演示视频</button><a class="project-button" href="https://github.com/shenyuhao1/ai-fission-miniprogram" target="_blank" rel="noreferrer">打开项目页 ↗</a></div></article><a class="card" href="https://github.com/shenyuhao1/ai-video-pipeline" target="_blank"><div><h3>ai-video-pipeline</h3><p>从脚本到成片的 AI 视频自动化流水线。</p></div><div class="meta"><span>Python</span><span class="star">★ 1</span></div></a><article class="card rust-card"><div><h3>physics_sandbox.rs</h3><p>Rust 2D 刚体物理沙盒：核心物理、碰撞与功能逻辑均自行实现，不依赖第三方物理库。</p></div><div class="meta"><span>Rust</span><span class="star">★ 1</span></div><div class="card-actions"><button class="demo-button" type="button" data-open-demo data-demo-src="/assets/videos/rust-physics-demo.mp4" data-demo-title="physics_sandbox.rs · 演示视频" data-demo-description="核心物理、碰撞与网络逻辑由自己实现；SDL2 仅承担窗口与渲染基础接口。">▶ 演示视频</button><a class="project-button" href="https://github.com/shenyuhao1/physics_sandbox.rs" target="_blank" rel="noreferrer">打开项目页 ↗</a></div></article></div></section>
       <section id="activity" class="reveal"><div class="section-head"><div><div class="eyebrow" data-zh="GitHub 贡献" data-en="GitHub contributions">GitHub 贡献</div><h2 data-zh="年度贡献热力图" data-en="Yearly contribution graph">年度贡献热力图</h2></div><p class="sub" data-zh="点击查看 GitHub 主页" data-en="Open GitHub profile">点击查看 GitHub 主页</p></div><a class="contribution-chart" href="https://github.com/shenyuhao1" target="_blank" rel="noreferrer" aria-label="打开 Shen Yuhao 的 GitHub 主页"><img src="https://ghchart.rshah.org/5ee7ff/shenyuhao1" alt="Shen Yuhao 的 GitHub 年度贡献热力图"></a></section>
       <section id="friends" class="reveal"><div class="eyebrow" data-zh="朋友" data-en="Friends">朋友</div><h2 data-zh="一起做有趣的事" data-en="People building cool things">一起做有趣的事</h2><div style="height:14px"></div><a class="friend" href="https://shaohanw.github.io/" target="_blank" rel="noreferrer"><img src="https://github.com/ShaohanW.png?size=160" alt="Shaohan Wang"><div><h3>Shaohan Wang</h3><p data-zh="密歇根大学电气与计算机工程硕士生 · 控制系统、机器人与计算机视觉" data-en="M.Eng. student at the University of Michigan · Control, robotics and computer vision">密歇根大学电气与计算机工程硕士生 · 控制系统、机器人与计算机视觉</p></div><span class="arrow">↗</span></a></section>
@@ -148,5 +170,6 @@
   <script src="/assets/js/home-interactions.js"></script>
   <script type="module" src="/assets/js/three-background.js"></script>
   <script src="/assets/js/world-theme.js"></script>
+  <script src="/assets/js/haishen-chat.js" defer></script>
 </body>
 </html>

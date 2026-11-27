@@ -90,8 +90,8 @@ if (renderer) {
 
   function makeTerminalTexture() {
     const terminalCanvas = document.createElement("canvas");
-    terminalCanvas.width = 512;
-    terminalCanvas.height = 144;
+    terminalCanvas.width = 1024;
+    terminalCanvas.height = 220;
     const context = terminalCanvas.getContext("2d");
     const texture = new THREE.CanvasTexture(terminalCanvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -115,19 +115,23 @@ if (renderer) {
   function drawTerminal(command, detail) {
     const context = terminalSurface.context;
     const canvas = terminalSurface.canvas;
+    // 曲面大字：画布放大到 1024 宽、指令字号 70px，再加一圈辉光，贴到球面后依然清楚
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "rgba(255,255,255,.58)";
-    context.font = "700 17px Consolas, monospace";
-    context.fillText("WORLD.CORE // C-1687", 24, 34);
+    context.textBaseline = "alphabetic";
+    context.fillStyle = "rgba(255,255,255,.75)";
+    context.font = "700 26px Consolas, Menlo, monospace";
+    context.fillText("WORLD.CORE // C-1687", 40, 40);
     context.fillStyle = "#ffffff";
     context.shadowColor = "#ffffff";
-    context.shadowBlur = 12;
-    context.font = "700 28px Consolas, monospace";
-    context.fillText(command, 24, 82);
+    context.shadowBlur = 28;
+    context.font = "800 78px Consolas, Menlo, monospace";
+    context.fillText(command, 40, 140);
+    context.shadowBlur = 8;
+    context.fillText(command, 40, 140);
     context.shadowBlur = 0;
-    context.fillStyle = "rgba(255,255,255,.66)";
-    context.font = "600 16px Consolas, monospace";
-    context.fillText(detail, 24, 116);
+    context.fillStyle = "rgba(255,255,255,.8)";
+    context.font = "700 26px Consolas, Menlo, monospace";
+    context.fillText(detail, 40, 198);
     terminalSurface.texture.needsUpdate = true;
   }
 
@@ -251,12 +255,15 @@ if (renderer) {
   });
   const networkLines = new THREE.LineSegments(lineGeometry, materials.networkLine);
   scene.add(networkLines);
+  // 满屏连线是最“模板感”的元素，关掉，只留星点和大球
+  networkNodes.visible = false;
+  networkLines.visible = false;
 
   materials.terminal = new THREE.MeshBasicMaterial({
     map: terminalSurface.texture,
     color: 0x78e7ff,
     transparent: true,
-    opacity: .92,
+    opacity: 1,
     depthTest: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -264,8 +271,9 @@ if (renderer) {
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2
   });
+  // 字带正对镜头（球面正前方是 phi = π/2），横跨约 92°，上下在赤道略偏上
   const terminalProjection = new THREE.Mesh(
-    new THREE.SphereGeometry(1.055, 40, 18, .3, 1.5, .72, .42),
+    new THREE.SphereGeometry(1.06, 72, 20, Math.PI / 2 - .72, 1.44, 1.06, .46),
     materials.terminal
   );
   terminalProjection.rotation.z = -.035;
@@ -389,13 +397,8 @@ if (renderer) {
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -1.45;
   floor.receiveShadow = true;
-  core.add(floor);
-
-  const grid = new THREE.GridHelper(5.3, 16, 0x5bd7ff, 0x2a688d);
-  grid.position.y = -1.44;
-  grid.material.transparent = true;
-  grid.material.opacity = .12;
-  core.add(grid);
+  // 地板圆盘几乎是侧对镜头的，会在球下面切出一条生硬的横线——不再加进场景
+  // core.add(floor);
 
   const hemisphere = new THREE.HemisphereLight(0xa9eaff, 0x08111e, 1.55);
   scene.add(hemisphere);
@@ -434,14 +437,14 @@ if (renderer) {
 
     const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     const visibleWidth = visibleHeight * camera.aspect;
-    const xRatio = width < 900 ? .73 : .70;
-    const yRatio = width < 900 ? .23 : .31;
+    const xRatio = width < 900 ? .73 : .72;
+    const yRatio = width < 900 ? .23 : .33;
     world.position.set(
       (xRatio - .5) * visibleWidth,
       (.5 - yRatio) * visibleHeight,
       0
     );
-    world.scale.setScalar(width < 900 ? .52 : THREE.MathUtils.clamp(height / 1080, .64, .78));
+    world.scale.setScalar(width < 900 ? .52 : THREE.MathUtils.clamp(height / 1000, .72, .9));
     render(performance.now(), true);
   }
 
@@ -500,8 +503,8 @@ if (renderer) {
     networkLight: new THREE.Color(0x528b9b),
     networkLineDark: new THREE.Color(0x54c2ff),
     networkLineLight: new THREE.Color(0x76a8b2),
-    terminalDark: new THREE.Color(0x78e7ff),
-    terminalLight: new THREE.Color(0x286f80),
+    terminalDark: new THREE.Color(0x8aeeff),
+    terminalLight: new THREE.Color(0x0f5468),
     coreLightDark: new THREE.Color(0xa8edff),
     coreLightLight: new THREE.Color(0xffe2a4),
     floorDark: new THREE.Color(0x0b2942),
@@ -522,7 +525,14 @@ if (renderer) {
     materials.networkNode.color.copy(palette.networkDark).lerp(palette.networkLight, progress);
     materials.networkLine.color.copy(palette.networkLineDark).lerp(palette.networkLineLight, progress);
     materials.terminal.color.copy(palette.terminalDark).lerp(palette.terminalLight, progress);
-    materials.terminal.opacity = THREE.MathUtils.lerp(.92, .76, progress);
+    materials.terminal.opacity = 1;
+    // 白天时“叠加发光”会让深色字直接消失在亮球上，所以换成普通混合，字变成深青色印在球面
+    const printOnGlass = progress > .5;
+    if (materials.terminal.userData.printOnGlass !== printOnGlass) {
+      materials.terminal.userData.printOnGlass = printOnGlass;
+      materials.terminal.blending = printOnGlass ? THREE.NormalBlending : THREE.AdditiveBlending;
+      materials.terminal.needsUpdate = true;
+    }
     coreLight.color.copy(palette.coreLightDark).lerp(palette.coreLightLight, progress);
     mixColor(materials.floor, palette.floorDark, palette.floorLight, progress);
     scene.fog.color.copy(palette.fogDark).lerp(palette.fogLight, progress);
@@ -584,7 +594,7 @@ if (renderer) {
     networkNodes.position.y = networkLines.position.y = pointer.y * .025;
     terminalProjection.scale.setScalar(1 + state.hover * .012 + state.pulse * .025);
 
-    if (delta > 0) {
+    if (delta > 0 && networkLines.visible) {
       for (let index = 0; index < networkCount; index++) {
         const xIndex = index * 3;
         const velocityIndex = index * 2;
